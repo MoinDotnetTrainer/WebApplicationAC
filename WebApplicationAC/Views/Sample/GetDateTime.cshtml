@@ -1,0 +1,13 @@
+﻿
+@{
+    ViewData["Title"] = "GetDateTime";
+}
+
+<h1>GetDateTime</h1>
+
+<p>
+@TempData["Date"]</p>
+
+<form asp-controller="sample" asp-action="GetDateTime" method="post">
+<input type="submit" value="submit" />
+</form>
