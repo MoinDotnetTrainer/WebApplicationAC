@@ -5,6 +5,10 @@ namespace WebApplicationAC.Controllers
 {
     public class UsersOpsController : Controller
     {
+        public Appdb _db;
+        public UsersOpsController() {
+            _db = new Appdb();// exe auto 
+        }
 
         [HttpGet]
         public IActionResult RegisterUsers()
@@ -21,7 +25,13 @@ namespace WebApplicationAC.Controllers
             // perform validation
             if (ModelState.IsValid) // false
             {
-                return Json(new { msg = "All good" });
+                //data --> db --> EF core 
+                // Ef core --> framework in .Net --> communicate iwth the db
+                // data manuplication
+                // insert update ,delete read etc
+
+                _db.Users.Add(data); // ORM // Insert ops --> backend
+                _db.SaveChanges(); // Exe that insert ops
             }
           
                 return View();

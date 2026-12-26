@@ -4,6 +4,11 @@ namespace WebApplicationAC.Models
 {
     public class UsersModel
     {
+        [Key]  // Id in my table and Auto increment
+        public int Id { get; set; }
+
+
+
         [Required(ErrorMessage = "Name here")]
         public string Name { get; set; } // mandtory *
 
