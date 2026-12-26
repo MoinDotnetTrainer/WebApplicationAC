@@ -1,0 +1,53 @@
+﻿@model WebApplicationAC.Models.HrsValue
+@{
+    ViewData["Title"] = "Hrs2Seconds";
+}
+
+
+<link href="c:\users\m.a.khaja.moinuddin\source\repos\webapplicationac\webapplicationac\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css" rel="stylesheet" />
+<link href="c:\users\m.a.khaja.moinuddin\source\repos\webapplicationac\webapplicationac\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css" rel="stylesheet" />
+<link href="c:\users\m.a.khaja.moinuddin\source\repos\webapplicationac\webapplicationac\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css" rel="stylesheet" />
+<link href="c:\users\m.a.khaja.moinuddin\source\repos\webapplicationac\webapplicationac\wwwroot\lib\bootstrap\dist\css\bootstrap.css" rel="stylesheet" />
+
+
+
+<div class="container mt-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 500px;">
+
+        <h3 class="text-center text-primary mb-4">
+            Enter Hrs
+        </h3>
+        <form asp-controller="Ops" asp-action="Hrs2Seconds" method="post">
+            <table class="table table-borderless">
+                <tr>
+                    <td>
+                        <label class="form-label">No of Hrs here:</label>
+                    </td>
+                    <td>
+                        <input type="number"
+                               class="form-control" asp-for="Hrs"
+                               placeholder="Hrs Here">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Submit
+                        </button>
+                    </td>
+                    <td>
+                        <button type="reset"
+                                class="btn btn-secondary">
+                            Reset
+                        </button>
+                    </td>
+
+                </tr>
+                <tr>
+                    <td>@TempData["res"]</td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</div>
