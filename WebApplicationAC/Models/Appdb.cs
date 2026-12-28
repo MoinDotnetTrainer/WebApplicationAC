@@ -12,6 +12,7 @@ namespace WebApplicationAC.Models
         }
 
        public DbSet<UsersModel> Users { get; set; }  // users as my table
+        public DbSet<BooksModel> Books { get; set; }
 
        // DbContext  --> add to perform insert
     }

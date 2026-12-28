@@ -6,7 +6,8 @@ namespace WebApplicationAC.Controllers
     public class UsersOpsController : Controller
     {
         public Appdb _db;
-        public UsersOpsController() {
+        public UsersOpsController()
+        {
             _db = new Appdb();// exe auto 
         }
 
@@ -33,8 +34,43 @@ namespace WebApplicationAC.Controllers
                 _db.Users.Add(data); // ORM // Insert ops --> backend
                 _db.SaveChanges(); // Exe that insert ops
             }
-          
-                return View();
+
+            return View();
+        }
+
+
+        [HttpGet]
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+
+        [HttpPost]
+        public IActionResult Login(LoginModel data)
+        {
+            if (ModelState.IsValid)
+            {
+                // chk credentails from db 
+                var res = (from s in _db.Users select s)
+                    .Any(x => x.Email == data.Email && x.Password == data.Password);
+                if (res)
+                {
+                    return RedirectToAction("HomePage");
+                }
+                else
+                {
+                    TempData["errormsg"] = "Invailid Credentials";
+
+                    return View();
+                }
+            }
+            return View();
+        }
+
+        public IActionResult HomePage() {
+
+            return View();
         }
     }
 }
