@@ -32,7 +32,11 @@ namespace WebApplicationAC.Controllers
                 // insert update ,delete read etc
 
                 _db.Users.Add(data); // ORM // Insert ops --> backend
-                _db.SaveChanges(); // Exe that insert ops
+                int res = _db.SaveChanges(); // Exe that insert ops , number 0 for failure , 1 for success
+                if (res > 0)
+                {
+                    return RedirectToAction("Login");
+                }
             }
 
             return View();
@@ -68,9 +72,17 @@ namespace WebApplicationAC.Controllers
             return View();
         }
 
-        public IActionResult HomePage() {
-
+        public IActionResult HomePage()
+        {
             return View();
+        }
+
+
+        [HttpGet] // load displayusers I get the data
+        public IActionResult DisplayUsers()
+        {
+            List<UsersModel> data = (from s in _db.Users select s).ToList();
+            return View(data);
         }
     }
 }
