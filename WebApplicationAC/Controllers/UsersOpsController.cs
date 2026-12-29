@@ -82,7 +82,56 @@ namespace WebApplicationAC.Controllers
         public IActionResult DisplayUsers()
         {
             List<UsersModel> data = (from s in _db.Users select s).ToList();
-            return View(data);
+            return View(data); // all 
         }
+
+
+        [HttpGet]
+        public IActionResult EditUsers(int Id)
+        {
+            UsersModel data = (from s in _db.Users where s.Id == Id select s).FirstOrDefault();
+            return View(data); // row
+        }
+
+        [HttpPost]
+        public IActionResult EditUsers(UsersModel data)
+        {
+            if (ModelState.IsValid)
+            {
+                _db.Users.Update(data);
+                int res = _db.SaveChanges();
+                if (res > 0)
+                {
+                    return RedirectToAction("DisplayUsers");
+                }
+            }
+            return View();
+        }
+
+        [HttpGet]
+
+        public IActionResult DeleteUsers(int Id)
+        {
+            UsersModel data = (from s in _db.Users where s.Id == Id select s).FirstOrDefault();
+            return View(data); // row
+        }
+
+        [HttpPost, ActionName("DeleteUsers")]
+
+        public IActionResult DeleteConfirm(int Id)
+        {
+            var data = _db.Users.Find(Id);
+            if (data != null)
+            {
+                _db.Users.Remove(data);
+                int res = _db.SaveChanges();
+                if (res > 0)
+                {
+                    return RedirectToAction("DisplayUsers");
+                }
+            }
+            return View(data); // row
+        }
+
     }
 }
