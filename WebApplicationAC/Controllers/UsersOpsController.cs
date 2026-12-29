@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using WebApplicationAC.Models;
 
 namespace WebApplicationAC.Controllers
@@ -60,6 +61,7 @@ namespace WebApplicationAC.Controllers
                     .Any(x => x.Email == data.Email && x.Password == data.Password);
                 if (res)
                 {
+                    HttpContext.Session.SetString("login", data.Email);
                     return RedirectToAction("HomePage");
                 }
                 else
@@ -74,6 +76,11 @@ namespace WebApplicationAC.Controllers
 
         public IActionResult HomePage()
         {
+            if (HttpContext.Session.GetString("login") == null)
+            {
+                return RedirectToAction("Login");
+            }
+            ViewBag.res = HttpContext.Session.GetString("sessionkey");
             return View();
         }
 
@@ -81,6 +88,10 @@ namespace WebApplicationAC.Controllers
         [HttpGet] // load displayusers I get the data
         public IActionResult DisplayUsers()
         {
+            if (HttpContext.Session.GetString("login") == null)
+            {
+                return RedirectToAction("Login");
+            }
             List<UsersModel> data = (from s in _db.Users select s).ToList();
             return View(data); // all 
         }
@@ -89,6 +100,10 @@ namespace WebApplicationAC.Controllers
         [HttpGet]
         public IActionResult EditUsers(int Id)
         {
+            if (HttpContext.Session.GetString("login") == null)
+            {
+                return RedirectToAction("Login");
+            }
             UsersModel data = (from s in _db.Users where s.Id == Id select s).FirstOrDefault();
             return View(data); // row
         }
@@ -112,6 +127,10 @@ namespace WebApplicationAC.Controllers
 
         public IActionResult DeleteUsers(int Id)
         {
+            if (HttpContext.Session.GetString("login") == null)
+            {
+                return RedirectToAction("Login");
+            }
             UsersModel data = (from s in _db.Users where s.Id == Id select s).FirstOrDefault();
             return View(data); // row
         }
@@ -131,6 +150,12 @@ namespace WebApplicationAC.Controllers
                 }
             }
             return View(data); // row
+        }
+
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear();
+            return RedirectToAction("Login");
         }
 
     }

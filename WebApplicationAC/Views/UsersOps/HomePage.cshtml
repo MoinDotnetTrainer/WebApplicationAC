@@ -1,5 +1,6 @@
 ﻿@{
     ViewData["Title"] = "HomePage";
+    Layout = "~/views/shared/_userlayout.cshtml";
 }
 
 
@@ -32,11 +33,13 @@
         <button class="btn btn-primary mt-3">
             Learn More
         </button>
-        <nav>
-            <a asp-action="Homepage" asp-controller="UsersOps">Goto Home</a>
-            <a asp-action="DisplayUsers" asp-controller="UsersOps">Get Users List</a>
-            <a asp-action="Logout" asp-controller="UsersOps">Logout</a>
-        </nav>
+       
+
+        <p>
+        <p>
+            Session data : @ViewBag.res
+        </p>
+        </p>
 
     </div>
 

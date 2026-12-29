@@ -1,0 +1,21 @@
+﻿
+@{
+    ViewData["Title"] = "Page2";
+    Layout = "~/views/shared/_userlayout.cshtml";
+}
+
+<h1>Page2</h1>
+
+<p class="text-success">
+    @ViewBag.vbkey
+</p>
+<p class="text-primary">
+    @ViewData["vdkey"]
+</p>
+<p class="text-secondary">
+    @TempData["tdkey"]
+</p>
+
+<p>
+    Session data : @ViewBag.res
+</p>
