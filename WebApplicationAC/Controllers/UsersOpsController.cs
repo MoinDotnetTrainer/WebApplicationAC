@@ -1,5 +1,9 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
+using System.Security.Claims;
 using WebApplicationAC.Models;
 
 namespace WebApplicationAC.Controllers
@@ -56,13 +60,46 @@ namespace WebApplicationAC.Controllers
         {
             if (ModelState.IsValid)
             {
+
+                ClaimsIdentity claimobj = null;
+                bool isAuthenticated = false;
                 // chk credentails from db 
                 var res = (from s in _db.Users select s)
                     .Any(x => x.Email == data.Email && x.Password == data.Password);
+
+                var Userrole = (from s in _db.Users
+                                where s.Email == data.Email
+                                select s).FirstOrDefault();
+
+
+
+
+                //aditya users
+                // Amita , admin
+                //gunjan users
+
+                // Identity role based on EMailID
                 if (res)
                 {
-                    HttpContext.Session.SetString("login", data.Email);
-                    return RedirectToAction("HomePage");
+                    claimobj = new ClaimsIdentity(new[] {
+                        new Claim (ClaimTypes.Email,data.Email),
+                        new Claim(ClaimTypes.Role,Userrole.Role)
+                    }, CookieAuthenticationDefaults.AuthenticationScheme);
+                    isAuthenticated = true;
+
+                    if (isAuthenticated)
+                    {
+                        HttpContext.Session.SetString("login", data.Email);
+                        var principals = new ClaimsPrincipal(claimobj);
+                        var redirect = HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principals);
+                        return RedirectToAction("HomePage", redirect);
+                    }
+                    else
+                    {
+                        return View();
+                    }
+
+
                 }
                 else
                 {
@@ -156,6 +193,14 @@ namespace WebApplicationAC.Controllers
         {
             HttpContext.Session.Clear();
             return RedirectToAction("Login");
+        }
+
+        public IActionResult Testing()
+        {
+
+            string str = null;
+            TempData["res"] = str.Length;
+            return View();
         }
 
     }

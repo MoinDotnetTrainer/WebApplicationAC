@@ -22,5 +22,8 @@ namespace WebApplicationAC.Models
         [Required(ErrorMessage = "When u have born")]
         public DateTime Dob { get; set; }
 
+        [Required(ErrorMessage = "Role Required")]
+        public string Role { get; set; }
+
     }
 }

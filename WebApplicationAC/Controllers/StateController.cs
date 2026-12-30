@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace WebApplicationAC.Controllers
 {
     public class StateController : Controller
     {
+       [Authorize(Roles ="Admin")]
         public IActionResult Page1()
         {
             ViewBag.vbkey = "Some data coming from Viewbag:" + System.DateTime.Today;
@@ -14,11 +16,14 @@ namespace WebApplicationAC.Controllers
             return RedirectToAction("Page4");
            // return View();
         }
+
+        
         public IActionResult Page2()
         {
             ViewBag.res = HttpContext.Session.GetString("sessionkey");
             return View();
         }
+        [AllowAnonymous] // any role can accees
         public IActionResult Page3()
         {
             ViewBag.res = HttpContext.Session.GetString("sessionkey");
